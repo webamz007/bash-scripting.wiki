@@ -79,6 +79,8 @@ comment
 
 Syntax  `var_name = "var_value"`
 
-Constant variable syntax
+Syntax constant variable  `readonly  var_name = "var_value"`
 
-`readonly  var_name = "var_value"`
+Syntax to access variable `$var_name`
+
+To execute any command in script and store the command output in the variable syntax will be `var_name = $(put_here_command)`
