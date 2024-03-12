@@ -53,3 +53,11 @@ A shebang (also known as a hashbang or sha-bang) is the #! character sequence at
 
 * Ctrl+C to terminate
 * Ctrl+z to stop
+
+# How to give permission for execution to script file?
+
+`chmod +x script_name.sh`
+
+How to give comments in script ?
+use # for single line
+For multiline use **<<comment   comment **
