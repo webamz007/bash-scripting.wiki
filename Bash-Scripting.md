@@ -30,13 +30,15 @@ We can also check the supported bash on my terminal.
 
 In the script file use **sh** file extension. This is not mandatory but a good practice.
 
-> #!/bin/bash 
+```bash
+#!/bin/bash 
 
-> echo "Hello Script"
+echo "Hello Script"
+```
 
 What is SHEBANK?
 
-A shebang (also known as a hashbang or sha-bang) is the #! character sequence at the beginning of a script in Unix-like operating systems. The shebang is followed by the interpreter or the command that should be used to execute the script. It's not mandatory. 
+A shebang (also known as a hashbang or sha-bang) is the **#!** character sequence at the beginning of a script in Unix-like operating systems. The shebang is followed by the interpreter or the command that should be used to execute the script. It's not mandatory. 
 
 `#!/bin/bash`
 
