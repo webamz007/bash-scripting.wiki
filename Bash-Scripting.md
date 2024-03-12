@@ -45,11 +45,13 @@ A shebang (also known as a hashbang or sha-bang) is the #! character sequence at
 * Make sure the script has execute permission **rwx**
 * Run using
 
-> ./script.sh
+```bash
+./script.sh
 
-> ./path/script.sh
+./path/script.sh
 
-> bash script.sh
+bash script.sh
+```
 
 * Ctrl+C to terminate
 * Ctrl+z to stop
@@ -60,15 +62,21 @@ A shebang (also known as a hashbang or sha-bang) is the #! character sequence at
 
 # How to give comments in script ?
 
-use # for single line
+For single line
+`#`
 
 For multiline use
-> <<comment   comment
+
+```bash
+<<comment   
+All the text is commented
+comment
+```
 
 # Variables in the script
 
-Simlple use var_name then  = "var_value"
+Syntax  `var_name = "var_value"`
 
-For constant variable syntax will be
+Constant variable syntax
 
-> readonly  var_name = "var_value"
+`readonly  var_name = "var_value"`
