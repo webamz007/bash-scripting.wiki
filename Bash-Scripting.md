@@ -58,6 +58,17 @@ A shebang (also known as a hashbang or sha-bang) is the #! character sequence at
 
 `chmod +x script_name.sh`
 
-How to give comments in script ?
+# How to give comments in script ?
+
 use # for single line
-For multiline use **<<comment   comment **
+
+For multiline use
+> <<comment   comment
+
+# Variables in the script
+
+Simlple use var_name then  = "var_value"
+
+For constant variable syntax will be
+
+> readonly  var_name = "var_value"
