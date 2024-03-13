@@ -223,5 +223,159 @@ case $choise in
     c) pwd;;
     *) echo "Please provide a valid value."
 esac
+```
+# Logical Operators
 
+**Syntax:**
 
+`condition1 && condition2`
+`condition1 || condition2`
+
+Let's create an example script.
+
+```bash
+#!/bin/bash
+
+read -p "What is your age?" age
+read -p "Your Country:" country
+
+if [[ $age -ge 18 ]] && [[ $country == "India" ]] 
+then
+    echo "You can vote"
+else
+    echo "You can't vote"
+fi
+
+# Short form of if condition using OR example
+
+[[ $age -ge 18 ]] && echo "Adult" || echo "Minor"
+```
+
+# Loops
+
+**Syntax:**
+
+```bash
+for i in 1 2 3 4 5
+do
+    echo "Number is $i"
+done
+
+# Other ways to write For loop
+
+for j in Raju Sham Baburao
+
+for p in {1..20}
+```
+
+## Iterate values from file
+
+**Syntax:**
+
+```bash
+items = "/home/paul/file.txt"
+
+for item in $( cat $items )
+do
+    echo $item
+done    
+```
+
+Let's create example with the array
+
+```bash
+#!/bin/bash
+
+myArray = ( 1 2 3 Hello Hi )
+length = ${#myArray[*]}
+for (( i=0; i<length; i++ )) # double bracket using because Arithmatic operation getting perform
+do
+    echo "Value of array is ${mrArray[$i]}"
+done    
+```
+
+## While loop
+
+**Syntax:**
+
+```bash
+count = 0
+num = 10
+
+While [[ $count -le $num ]]
+do
+    echo "Numbers are $count"
+    let count++
+done    
+```
+
+## Until loop
+
+Loop will be continue untill contdition false
+
+**Syntax with example:**
+
+```bash
+#!/bin/bash
+
+a = 10
+untill [[ $a -eq 1 ]]
+do
+    echo "Value of a is $a"
+    let $a--  
+done    
+```
+
+## Infinite Loop
+
+If we want to take constant backup or monitoring we can use this loop.
+
+```bash
+#!/bin/bash
+
+While true
+do
+    echo "Hi Buddy"
+    sleep 2s # This loop will iterate with the 2s interval constantly
+done
+
+# We can also use for loop to constant interaction
+
+for (( ;; ))
+do
+    echo "Hi Buddy"
+    sleep 2s
+done    
+```
+
+## While loop iteration from a file
+
+**Syntax with example:**
+
+```bash
+#!/bin/bash
+
+While read myVar
+do
+    echo "Value from file is $myVar"
+done < file.txt
+
+# Read content from csv file
+# This way we have to use the same col name in while to read values
+
+While IFS="," read col1 col2 col3
+do
+    echo "Col1 value is ${id}"
+    echo "Col2 value is ${id}"
+    echo "Col3 value is ${id}"
+done < file.csv
+
+# Second way to read content from csv file
+
+cat file.csv | awk '!NR=1 {print}' | While IFS="," read col1 col2 col3
+do
+    echo "Col1 value is ${id}"
+    echo "Col2 value is ${id}"
+    echo "Col3 value is ${id}"
+done
+```
