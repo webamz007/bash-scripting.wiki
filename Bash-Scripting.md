@@ -174,3 +174,54 @@ let A = 10 * 50 #This will do mathmatical calculations
 
 echo "Here is the Substraction $(( A = 10 * 50 ))"
 ```
+
+# Conditional Statement
+
+## Operators
+
+| Operators | Expressions     
+| :-------- | :------- 
+| `Equal` | `-eq/==`
+| `Greather Than Or Equal To` | `-ge`
+| `Less Than Or Equal To` | `-le`
+| `Not Equal` | `-ne/!=`
+| `Greater Than` | `-gt`
+| `Less Than` | `-lt`
+
+Let's create a script.
+
+### IF ELIF ELSE
+```bash
+#!/bin/bash
+
+read -p "Enter your marks: " var_name
+If [[ var_name -gt 40 ]]
+then
+    echo "You are pass."
+elIf [[ var_name -gt 60 ]]
+then
+    echo "You are Toper"
+else
+    echo "You are fail."
+fi
+```
+
+### CASE
+```bash
+#!/bin/bash
+
+echo "Provide an option"
+echo "a for print date"
+echo "b for list of scripts"
+echo "c to check the current location"
+
+read choice
+
+case $choise in
+    a) date;;  #double semicolon to end the case Statement.
+    b) ls;;
+    c) pwd;;
+    *) echo "Please provide a valid value."
+esac
+
+
