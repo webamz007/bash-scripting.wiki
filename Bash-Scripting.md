@@ -361,7 +361,7 @@ do
 done < file.txt
 
 # Read content from csv file
-# This way we have to use the same col name in while to read values
+# This way we have to use the same file col name in while to read values
 
 While IFS="," read col1 col2 col3
 do
@@ -371,6 +371,7 @@ do
 done < file.csv
 
 # Second way to read content from csv file
+# This way we don't have to use the same file col name in while to read values
 
 cat file.csv | awk '!NR=1 {print}' | While IFS="," read col1 col2 col3
 do
@@ -378,4 +379,91 @@ do
     echo "Col2 value is ${id}"
     echo "Col3 value is ${id}"
 done
+```
+
+# Functions
+
+- Block of code which perform some task and run when it is called.
+- Can be reuse many times in our program which lessen our lines of code.
+- We can pass arguments to the method.
+
+**Syntax with example**
+
+```bash
+#!/bin/bash
+
+# To make function
+function welcomeNote {
+    echo "--------"
+    echo "Welcome"
+    echo "--------"
+}
+
+# To call our function
+welcomeNote
+welcomeNote
+
+# Second way to make the function
+welcomeNotes() {
+    echo "--------"
+    echo "Welcome Again"
+    echo "--------"
+}
+
+# To call our function
+welcomeNotes
+```
+
+## How to use Arguments in Functions
+
+**Syntax with example:**
+
+```bash
+#!/bin/bash
+
+# To make function
+function welcomeNote {
+    echo "--------"
+    echo "Welcome ${name}"
+    echo "--------"
+}
+
+# To call our function
+welcomeNote Raju
+```
+
+# How to pass Arguments in script
+
+To pass the arguments in script write call script with the arguments.
+
+**Syntax:**
+
+`script.sh arg1 arg2`
+
+Let's create the script.
+
+```bash
+#!/bin/bash
+
+# To access the arguments
+
+echo "First argument is $1"
+echo "Second argument is $2"
+
+echo "All the arguments are - $@"
+echo "Number of arguments are - $#"
+
+# Loop over the arguments
+for arg in $@
+do
+    echo "Arguments is $arg"
+done
+
+# Shifing arguments when passing in the script
+
+echo "Creating User"
+echo "User is $1"
+
+shift
+echo "Description is $@"
 ```
