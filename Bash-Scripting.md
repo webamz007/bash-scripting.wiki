@@ -84,3 +84,93 @@ Syntax constant variable  `readonly  var_name = "var_value"`
 Syntax to access variable `$var_name`
 
 To execute any command in script and store the command output in the variable syntax will be `var_name = $(put_here_command)`
+
+# Arrays
+
+## How to define an array in script?
+
+In the script arrays element will be space separated.
+
+**Syntax** `mrArray = (name age class)`
+
+## How to get values from an arrays?
+
+**Syntax** `echo "${myArray[0]}"`
+
+## How to get all values of array?
+
+**Syntax** `echo "${myArray[*]}"`
+
+## How to get length of array?
+
+**Syntax** `echo "${#myArray[*]}"`
+
+## How to get specific values from array?
+
+In the below example it will get all the values from element position one.
+
+**Syntax** `echo "${myArray[*]:1}"`
+
+In the below example it will get all the values from element position one to two.
+
+**Syntax** `echo "${myArray[*]:1:2}"`
+
+## How to update an array?
+
+**Syntax** `myArray += ( item1 item2 item3 )`
+
+## Key-value pair array
+
+**Syntax**
+
+```bash
+myArray = ( [name] = paul [age] = 20 )
+echo "${myArray[name]}"
+```
+
+# What is String Operations?
+
+Manipulation with the string for multiple operation called string operation.
+
+**Syntax:**
+
+```bash
+myVar = "Hello World!"
+length = ${#myVar}
+upper = ${myVar^^}
+lower = ${myVar,,}
+replace = ${myVar/World/Buddy}
+slice = ${myVar:6:11}
+```
+
+# What is user interaction in script?
+
+Taking input from the user then manipulate the input in the script called user interaction.
+
+**Syntax:**
+
+`read var_name`
+
+If we want to print some message to the user before taking input we can use this syntax.
+
+`read -p "What is your name?" var_name`
+
+# Arithmatic Operations in script
+
+```bash
+# Can not we use experation directly. Otherwise it will take it as an string
+
+A = 10 * 50  #This will print as it is.
+
+# Todo Operations we can use this syntax ( let )
+
+let A = 10 * 50 #This will do mathmatical calculations
+
+# We can use another syntax for calculation using bracket.
+
+(( A = 10 * 50 )) #This will do mathmatical calculations
+
+# If we want to do calculations inside double quatations use $
+
+echo "Here is the Substraction $(( A = 10 * 50 ))"
+```
