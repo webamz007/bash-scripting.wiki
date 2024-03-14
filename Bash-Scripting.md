@@ -543,3 +543,35 @@ else
     echo "User is not root"
 fi        
 ```
+## Redirection in script
+
+We can redirect any output of the command anywhere like in the file.
+
+`>` used to overwrite the content in which we are redirecting and `>>` used to add the output with existing file content.
+
+Let's create a script with an example.
+
+```bash
+#!/bin/bash
+
+# Ls command will store output in the detail.log file.
+# If file already existing it will use that file else will create
+
+ls > detail.log
+```
+
+## What is DEV/NULL
+
+If we don't want to print any output of the command on terminal or file we can use `&> /dev/null` in front of that command.
+
+## Print name of the script
+
+We can print the name of our script using `${0}`syntax.
+
+## Log message
+
+If you want to maintain the logging for your script, you can use `logger` in your script.
+
+You can find the log under `/var/logs/messages`
+
+Example: `#logger "Hey Buddy"`
