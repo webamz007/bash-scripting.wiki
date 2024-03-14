@@ -459,11 +459,87 @@ do
     echo "Arguments is $arg"
 done
 
-# Shifing arguments when passing in the script
+# Shifing arguments when passing in script
 
 echo "Creating User"
 echo "User is $1"
 
 shift
 echo "Description is $@"
+```
+
+# Useful Concepts
+
+To Stop the loop
+`break`
+
+To Skip the iteration
+`continue`
+
+To create delay between two executions
+`sleep 1s/1m`
+
+To stop script at a point
+`exit`
+
+To get the status of previous command if that was successfull.
+If the status is 0 it's mean previous command status was successfull.
+`$?`
+
+To check the connection with any site.
+`ping -c l site_name.com`
+
+Strip directory info and only give filename
+`basename`
+
+Strip the filename and gives directory path
+`dirname`
+
+Gives you full path for a file
+`realpath`
+
+To check file/dir exist `if [[ -d folder_name ]]` `if [[ -f file_name ]]`
+
+Let's create a script to see the example.
+
+```bash
+#!/bin/bash
+
+filePath = "/home/paul/myScripts/file.csv"
+if [[ -f $filePath ]]
+then
+    echo "File exists"
+else
+    echo "Creating new file"
+    touch $filePath
+fi      
+```
+
+## Bash Variables
+
+To generate random integer between 0 and 32767
+`RANDOM`
+
+To get the logged in user id
+`UID`
+
+Let's create a script with example.
+
+```bash
+#!/bin/bash
+
+# To generate random number between 1 to 6
+
+NO = $(( $RANDOM % 6 + 1 ))
+echo "Number is $NO"
+
+# To check if the user is root or not
+# Root user always have 0 id
+
+if [[ $UID -eq 0 ]]
+then
+    echo "User is root"
+else
+    echo "User is not root"
+fi        
 ```
