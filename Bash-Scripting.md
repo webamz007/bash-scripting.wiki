@@ -575,3 +575,10 @@ If you want to maintain the logging for your script, you can use `logger` in you
 You can find the log under `/var/logs/messages`
 
 Example: `#logger "Hey Buddy"`
+
+## Debugging Script
+
+If we want to debug our complete script to check each line in script we can use `set -x` at the starting of the script.
+
+If we want to exit our script when any command fail then we can use
+`set -e` at the top of the script.
